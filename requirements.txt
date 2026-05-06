@@ -1,0 +1,4 @@
+ddgs>=9.5.5
+httpx>=0.28.0
+openai>=1.0.0
+python-dotenv>=1.0.0
