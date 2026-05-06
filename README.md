@@ -23,7 +23,7 @@
 ```
 
 - **web_search**：DuckDuckGo 搜索，无需 API Key，支持重试
-- **web_fetch**：网页抓取，Jina Reader API 优先，readability-lxml 兜底
+- **web_fetch**：网页抓取，Jina Reader API 优先，readability-lxml 兜底；详细模式会显示 Jina 失败原因
 - **Agent Loop**：LLM 通过 `tool_choice="auto"` 自主决定调用哪些工具、调用几次，直到给出最终答案
 
 ## 安装依赖
@@ -86,6 +86,10 @@ MAX_REDIRECTS=5
 ```bash
 cp .env.example .env
 ```
+
+### 可选扩展
+
+当前 `web_fetch` 只向 LLM 暴露 `url` 参数，避免模型自行设置内容截断长度。内部仍保留 `max_chars` 截断实现；如果后续需要让模型按上下文预算控制抓取长度，可以把 `max_chars` 加回 `TOOL_DEFINITIONS` 的 `web_fetch.parameters.properties`，并在 `_validate_tool_args()` 中重新允许和校验该参数。
 
 ## 示例交互
 
